@@ -45,7 +45,7 @@
       
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 via-rose-500 to-indigo-600 flex items-center justify-center font-bold text-white shadow-lg shadow-indigo-500/20 text-xl">
-          📖
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
         </div>
         <div>
           <h1 class="font-bold text-lg md:text-xl text-white tracking-tight">Library Dual-User Concurrency Simulator</h1>
@@ -58,10 +58,10 @@
         <!-- Mode Switcher -->
         <div class="flex items-center bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs">
           <button id="mode-mutex-btn" onclick="setMode(true)" class="px-3 py-1.5 rounded-lg font-semibold transition-all bg-emerald-600 text-white shadow flex items-center gap-1.5">
-            <span>🛡️ Mutex Protected (Safe)</span>
+            <span>Mutex Protected (Safe)</span>
           </button>
           <button id="mode-unsafe-btn" onclick="setMode(false)" class="px-3 py-1.5 rounded-lg font-semibold transition-all text-slate-400 hover:text-white flex items-center gap-1.5">
-            <span>⚠️ Unsafe (Race Hazard)</span>
+            <span>Unsafe (Race Hazard)</span>
           </button>
         </div>
 
@@ -69,10 +69,10 @@
         <div class="flex items-center gap-1.5 bg-slate-950 px-2.5 py-1.5 rounded-xl border border-slate-800 text-xs">
           <span class="text-slate-400">Priority:</span>
           <select id="sim-scheduler" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white focus:outline-none focus:border-cyan-500 font-medium">
-            <option value="fifo" selected>⏱️ FIFO (First to Confirm Wins)</option>
-            <option value="u2">⚡ Force Bob (User 2) First</option>
-            <option value="u1">⚡ Force Alice (User 1) First</option>
-            <option value="random">🎲 Random Race (50/50)</option>
+            <option value="fifo" selected>FIFO (First to Confirm Wins)</option>
+            <option value="u2">Force Bob (User 2) First</option>
+            <option value="u1">Force Alice (User 1) First</option>
+            <option value="random">Random Race (50/50)</option>
           </select>
         </div>
 
@@ -114,7 +114,7 @@
       <!-- Action Trigger: Run Simulation -->
       <div class="flex items-center gap-3">
         <span id="sim-prompt-text" class="text-amber-400 font-medium animate-pulse">
-          👉 Both users must select a book below to begin checkout simulation!
+          Both users must select a book below to begin checkout simulation!
         </span>
         <button id="btn-run-simulation" onclick="startDualCheckoutSimulation()" disabled class="px-5 py-2 rounded-xl font-bold text-xs bg-slate-800 text-slate-500 cursor-not-allowed border border-slate-700 transition-all flex items-center gap-2 shadow-lg">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -132,7 +132,7 @@
     <div id="allocation-decision-board" class="hidden rounded-2xl p-5 border shadow-2xl transition-all duration-300 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800">
         <div class="flex items-center gap-2.5">
-          <span class="text-2xl" id="decision-icon">📜</span>
+          <span class="text-2xl" id="decision-icon"></span>
           <div>
             <h3 class="font-bold text-base text-white" id="decision-title">Official Library Allocation Decision</h3>
             <p class="text-xs text-slate-400" id="decision-subtitle">Concurrency analysis and real-time checkout determination</p>
@@ -150,7 +150,7 @@
         </div>
         <div id="decision-reason-box" class="text-xs max-w-lg p-3.5 rounded-xl bg-slate-950/90 border border-slate-800 text-slate-200 leading-relaxed space-y-1">
           <div class="font-bold text-amber-400 text-[11px] uppercase tracking-wider flex items-center gap-1.5">
-            <span>💡 Why This Decision Occurred:</span>
+            <span>Why This Decision Occurred:</span>
           </div>
           <p id="decision-reason-summary"></p>
         </div>
@@ -212,7 +212,7 @@
 
           <!-- User 1 Book Search Bar -->
           <div class="space-y-1.5">
-            <label class="block text-xs font-semibold text-slate-300">🔍 Search Library Catalog (User 1):</label>
+            <label class="block text-xs font-semibold text-slate-300">Search Library Catalog (User 1):</label>
             <div class="relative">
               <input type="text" id="u1-search-input" placeholder="Type book name (e.g. Operating Systems, Networks)..." oninput="filterBooks('u1')" class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors">
               <span class="absolute right-3 top-2.5 text-slate-500 text-xs">Press to filter</span>
@@ -223,7 +223,7 @@
           <div class="space-y-1.5">
             <div class="flex items-center justify-between">
               <span class="text-xs font-medium text-slate-400">Available Library Books:</span>
-              <span class="text-[11px] text-amber-400">⚡ 1 Copy Left (High Contention)</span>
+              <span class="text-[11px] text-amber-400">1 Copy Left (High Contention)</span>
             </div>
             <div id="u1-catalog-list" class="max-h-44 overflow-y-auto custom-scroll space-y-1.5 pr-1">
               <!-- Dynamically rendered -->
@@ -237,9 +237,7 @@
               <span id="u1-selection-badge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400">No Book Selected</span>
             </div>
             <div class="flex items-center gap-3">
-              <div id="u1-book-cover" class="w-10 h-12 rounded bg-slate-800 flex items-center justify-center text-xl flex-shrink-0">
-                📚
-              </div>
+              <div id="u1-book-cover" class="w-10 h-12 rounded bg-slate-800 flex items-center justify-center flex-shrink-0"><svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg></div>
               <div class="overflow-hidden">
                 <h4 id="u1-book-title" class="font-bold text-sm text-white truncate">Please select a book from above</h4>
                 <p id="u1-book-meta" class="text-xs text-slate-400">Author: - &bull; Available: -</p>
@@ -272,7 +270,7 @@
             <div id="u1-verdict-status" class="text-base font-extrabold flex items-center gap-2"></div>
             <div class="bg-slate-950/80 p-3 rounded-lg border border-slate-800/80 text-xs text-slate-300 space-y-1">
               <div class="text-[11px] font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1">
-                <span>💡 Why This Happened:</span>
+                <span>Why This Happened:</span>
               </div>
               <p id="u1-verdict-why" class="leading-relaxed"></p>
             </div>
@@ -312,7 +310,7 @@
 
           <!-- User 2 Book Search Bar -->
           <div class="space-y-1.5">
-            <label class="block text-xs font-semibold text-slate-300">🔍 Search Library Catalog (User 2):</label>
+            <label class="block text-xs font-semibold text-slate-300">Search Library Catalog (User 2):</label>
             <div class="relative">
               <input type="text" id="u2-search-input" placeholder="Type book name (e.g. Operating Systems, Networks)..." oninput="filterBooks('u2')" class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-rose-500 transition-colors">
               <span class="absolute right-3 top-2.5 text-slate-500 text-xs">Press to filter</span>
@@ -323,7 +321,7 @@
           <div class="space-y-1.5">
             <div class="flex items-center justify-between">
               <span class="text-xs font-medium text-slate-400">Available Library Books:</span>
-              <span class="text-[11px] text-amber-400">⚡ 1 Copy Left (High Contention)</span>
+              <span class="text-[11px] text-amber-400">1 Copy Left (High Contention)</span>
             </div>
             <div id="u2-catalog-list" class="max-h-44 overflow-y-auto custom-scroll space-y-1.5 pr-1">
               <!-- Dynamically rendered -->
@@ -337,9 +335,7 @@
               <span id="u2-selection-badge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400">No Book Selected</span>
             </div>
             <div class="flex items-center gap-3">
-              <div id="u2-book-cover" class="w-10 h-12 rounded bg-slate-800 flex items-center justify-center text-xl flex-shrink-0">
-                📚
-              </div>
+              <div id="u2-book-cover" class="w-10 h-12 rounded bg-slate-800 flex items-center justify-center flex-shrink-0"><svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg></div>
               <div class="overflow-hidden">
                 <h4 id="u2-book-title" class="font-bold text-sm text-white truncate">Please select a book from above</h4>
                 <p id="u2-book-meta" class="text-xs text-slate-400">Author: - &bull; Available: -</p>
@@ -372,7 +368,7 @@
             <div id="u2-verdict-status" class="text-base font-extrabold flex items-center gap-2"></div>
             <div class="bg-slate-950/80 p-3 rounded-lg border border-slate-800/80 text-xs text-slate-300 space-y-1">
               <div class="text-[11px] font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1">
-                <span>💡 Why This Happened:</span>
+                <span>Why This Happened:</span>
               </div>
               <p id="u2-verdict-why" class="leading-relaxed"></p>
             </div>
@@ -396,7 +392,7 @@
       <div class="lg:col-span-5 bg-slate-900/80 border border-slate-800 rounded-2xl p-5 space-y-3 shadow-xl">
         <div class="flex items-center justify-between pb-2 border-b border-slate-800">
           <h3 class="font-bold text-sm text-white flex items-center gap-2">
-            <span class="text-amber-400">⚡</span>
+            <span class="text-amber-400"></span>
             <span>Critical Section Synchronization Code</span>
           </h3>
           <span class="text-[11px] text-slate-400 font-mono">Python threading.Lock()</span>
@@ -438,10 +434,10 @@
           <span>Active Mode: <strong id="footer-mode-label" class="text-emerald-400">Mutex Protected</strong></span>
           <div class="flex items-center gap-2">
             <button onclick="quickSelectScenario(2)" class="px-2.5 py-1 rounded-lg bg-rose-950/70 hover:bg-rose-900 text-rose-300 border border-rose-700/50 flex items-center gap-1 font-semibold text-[11px] transition-colors" title="Simulates User 2 (Bob) clicking and confirming first">
-              ⚡ Quick-Test: Bob Confirms 1st
+              Quick-Test: Bob Confirms 1st
             </button>
             <button onclick="quickSelectScenario(1)" class="px-2.5 py-1 rounded-lg bg-indigo-950/70 hover:bg-indigo-900 text-indigo-300 border border-indigo-700/50 flex items-center gap-1 font-semibold text-[11px] transition-colors" title="Simulates User 1 (Alice) clicking and confirming first">
-              ⚡ Quick-Test: Alice Confirms 1st
+              Quick-Test: Alice Confirms 1st
             </button>
           </div>
         </div>
@@ -469,7 +465,7 @@
         borrowers: [],
         tag: "Last Copy",
         badgeClass: "bg-amber-500/20 text-amber-300 border-amber-500/30",
-        cover: "📘"
+        cover: "BOOK"
       },
       {
         id: "CN-PETE",
@@ -480,7 +476,7 @@
         borrowers: [],
         tag: "1 Copy Left",
         badgeClass: "bg-amber-500/20 text-amber-300 border-amber-500/30",
-        cover: "📙"
+        cover: "BOOK"
       },
       {
         id: "ALGO-CLRS",
@@ -491,7 +487,7 @@
         borrowers: [],
         tag: "2 Copies Available",
         badgeClass: "bg-emerald-500/20 text-emerald-300 border-emerald-500/30",
-        cover: "📗"
+        cover: "BOOK"
       },
       {
         id: "DB-KORTH",
@@ -502,7 +498,7 @@
         borrowers: [],
         tag: "1 Copy Left",
         badgeClass: "bg-amber-500/20 text-amber-300 border-amber-500/30",
-        cover: "📕"
+        cover: "BOOK"
       },
       {
         id: "AI-RUSS",
@@ -513,7 +509,7 @@
         borrowers: [],
         tag: "3 Copies Available",
         badgeClass: "bg-emerald-500/20 text-emerald-300 border-emerald-500/30",
-        cover: "📓"
+        cover: "BOOK"
       }
     ];
 
@@ -560,13 +556,13 @@
         unsafeBtn.className = "px-3 py-1.5 rounded-lg font-semibold transition-all text-slate-400 hover:text-white flex items-center gap-1.5";
         footerLabel.innerText = "Mutex Protected (Safe)";
         footerLabel.className = "text-emerald-400";
-        appendAuditLog("Mode switched: 🛡️ MUTEX SYNCHRONIZATION ENABLED (Mutual Exclusion via threading.Lock)", "text-emerald-400 font-bold");
+        appendAuditLog("Mode switched:  MUTEX SYNCHRONIZATION ENABLED (Mutual Exclusion via threading.Lock)", "text-emerald-400 font-bold");
       } else {
         unsafeBtn.className = "px-3 py-1.5 rounded-lg font-semibold transition-all bg-rose-600 text-white shadow flex items-center gap-1.5";
         mutexBtn.className = "px-3 py-1.5 rounded-lg font-semibold transition-all text-slate-400 hover:text-white flex items-center gap-1.5";
         footerLabel.innerText = "Unsafe Concurrency (Race Hazard)";
         footerLabel.className = "text-rose-400";
-        appendAuditLog("Mode switched: ⚠️ UNSAFE EXECUTION ENABLED (No Mutex lock; critical section exposed)", "text-rose-400 font-bold");
+        appendAuditLog("Mode switched: [WARNING] UNSAFE EXECUTION ENABLED (No Mutex lock; critical section exposed)", "text-rose-400 font-bold");
       }
     }
 
@@ -608,7 +604,7 @@
 
         item.innerHTML = `
           <div class="flex items-center gap-2.5 overflow-hidden">
-            <span class="text-xl">${book.cover}</span>
+            <span class="w-7 h-7 rounded bg-slate-800/80 flex items-center justify-center flex-shrink-0"><svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg></span>
             <div class="truncate">
               <div class="font-semibold text-xs text-white truncate">${book.title}</div>
               <div class="text-[11px] text-slate-400 truncate">${book.author}</div>
@@ -619,7 +615,7 @@
               ${book.copies} ${book.copies === 1 ? 'copy' : 'copies'}
             </span>
             <button class="px-2 py-1 text-[10px] font-bold rounded-lg ${isSelected ? 'bg-cyan-500 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
-              ${isSelected ? 'Selected ✓' : 'Select'}
+              ${isSelected ? 'Selected [OK]' : 'Select'}
             </button>
           </div>
         `;
@@ -638,7 +634,7 @@
         simConfig.confirmationOrder = simConfig.confirmationOrder.filter(id => id !== 'u1');
         simConfig.confirmationTimes.u1 = null;
 
-        document.getElementById('u1-book-cover').innerText = book.cover;
+        document.getElementById('u1-book-cover').innerHTML = '<svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>';
         document.getElementById('u1-book-title').innerText = book.title;
         document.getElementById('u1-book-meta').innerText = `Author: ${book.author} • Available: ${book.copies}/${book.totalCopies}`;
         document.getElementById('u1-selection-badge').innerText = "Selected (Unconfirmed)";
@@ -655,7 +651,7 @@
         simConfig.confirmationOrder = simConfig.confirmationOrder.filter(id => id !== 'u2');
         simConfig.confirmationTimes.u2 = null;
 
-        document.getElementById('u2-book-cover').innerText = book.cover;
+        document.getElementById('u2-book-cover').innerHTML = '<svg class="w-5 h-5 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>';
         document.getElementById('u2-book-title').innerText = book.title;
         document.getElementById('u2-book-meta').innerText = `Author: ${book.author} • Available: ${book.copies}/${book.totalCopies}`;
         document.getElementById('u2-selection-badge').innerText = "Selected (Unconfirmed)";
@@ -684,7 +680,7 @@
           simConfig.confirmationOrder.push('u1');
         }
         const rank = simConfig.confirmationOrder.indexOf('u1') + 1;
-        const rankLabel = rank === 1 ? "🥇 1st in Queue" : "🥈 2nd in Queue";
+        const rankLabel = rank === 1 ? "1st in Queue" : "2nd in Queue";
         const rankBadge = rank === 1 
           ? "bg-amber-500/20 text-amber-300 border-amber-500/40" 
           : "bg-indigo-500/20 text-indigo-300 border-indigo-500/40";
@@ -692,11 +688,11 @@
         document.getElementById('u1-selection-badge').innerText = `${rankLabel} (${timeStr})`;
         document.getElementById('u1-selection-badge').className = `text-[10px] font-mono px-2 py-0.5 rounded border font-bold ${rankBadge}`;
         document.getElementById('u1-confirm-btn').disabled = true;
-        document.getElementById('u1-confirm-btn').innerText = `User 1 Ready (${rank === 1 ? '🥇 1st Priority' : '🥈 2nd Priority'}) ✓`;
+        document.getElementById('u1-confirm-btn').innerText = `User 1 Ready (${rank === 1 ? '1st Priority' : '2nd Priority'}) [OK]`;
         document.getElementById('u1-confirm-btn').className = "w-full py-2.5 rounded-xl font-bold text-xs bg-slate-800 text-emerald-400 border border-emerald-500/30 cursor-default";
         document.getElementById('u1-status-pill').innerText = rank === 1 ? "READY (1ST PRIORITY)" : "READY (2ND PRIORITY)";
         document.getElementById('u1-status-pill').className = "text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30";
-        appendAuditLog(`[User 1 (Alice)] Confirmed choice ${rank === 1 ? 'FIRST 🥇' : 'SECOND 🥈'} at ${timeStr}. Assigned Queue Position #${rank}.`, "text-indigo-400 font-semibold");
+        appendAuditLog(`[User 1 (Alice)] Confirmed choice ${rank === 1 ? 'FIRST 1st' : 'SECOND 2nd'} at ${timeStr}. Assigned Queue Position #${rank}.`, "text-indigo-400 font-semibold");
       } else if (userId === 'u2' && simConfig.user2SelectedId && !simConfig.user2Confirmed) {
         simConfig.user2Confirmed = true;
         simConfig.confirmationTimes.u2 = timeStr;
@@ -704,7 +700,7 @@
           simConfig.confirmationOrder.push('u2');
         }
         const rank = simConfig.confirmationOrder.indexOf('u2') + 1;
-        const rankLabel = rank === 1 ? "🥇 1st in Queue" : "🥈 2nd in Queue";
+        const rankLabel = rank === 1 ? "1st in Queue" : "2nd in Queue";
         const rankBadge = rank === 1 
           ? "bg-amber-500/20 text-amber-300 border-amber-500/40" 
           : "bg-rose-500/20 text-rose-300 border-rose-500/40";
@@ -712,11 +708,11 @@
         document.getElementById('u2-selection-badge').innerText = `${rankLabel} (${timeStr})`;
         document.getElementById('u2-selection-badge').className = `text-[10px] font-mono px-2 py-0.5 rounded border font-bold ${rankBadge}`;
         document.getElementById('u2-confirm-btn').disabled = true;
-        document.getElementById('u2-confirm-btn').innerText = `User 2 Ready (${rank === 1 ? '🥇 1st Priority' : '🥈 2nd Priority'}) ✓`;
+        document.getElementById('u2-confirm-btn').innerText = `User 2 Ready (${rank === 1 ? '1st Priority' : '2nd Priority'}) [OK]`;
         document.getElementById('u2-confirm-btn').className = "w-full py-2.5 rounded-xl font-bold text-xs bg-slate-800 text-emerald-400 border border-emerald-500/30 cursor-default";
         document.getElementById('u2-status-pill').innerText = rank === 1 ? "READY (1ST PRIORITY)" : "READY (2ND PRIORITY)";
         document.getElementById('u2-status-pill').className = "text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30";
-        appendAuditLog(`[User 2 (Bob)] Confirmed choice ${rank === 1 ? 'FIRST 🥇' : 'SECOND 🥈'} at ${timeStr}. Assigned Queue Position #${rank}.`, "text-rose-400 font-semibold");
+        appendAuditLog(`[User 2 (Bob)] Confirmed choice ${rank === 1 ? 'FIRST 1st' : 'SECOND 2nd'} at ${timeStr}. Assigned Queue Position #${rank}.`, "text-rose-400 font-semibold");
       }
       checkBothConfirmed();
     }
@@ -738,7 +734,7 @@
         const b = catalog.find(item => item.id === simConfig.user1SelectedId);
         
         if (sameBook && b.totalCopies === 1) {
-          promptText.innerHTML = `⚠️ <strong class="text-white">COMPETITION:</strong> Both confirmed single copy of <em>"${b.title}"</em>! <span class="text-amber-300 font-bold">${firstUser} confirmed 1st (${firstTime})</span>, ahead of ${secondUser} (${secondTime}).`;
+          promptText.innerHTML = `[WARNING] <strong class="text-white">COMPETITION:</strong> Both confirmed single copy of <em>"${b.title}"</em>! <span class="text-amber-300 font-bold">${firstUser} confirmed 1st (${firstTime})</span>, ahead of ${secondUser} (${secondTime}).`;
           promptText.className = "text-amber-300 font-semibold";
         } else if (sameBook) {
           promptText.innerHTML = `Both users chose <em>"${b.title}"</em> (${b.copies} copies left). ${firstUser} confirmed 1st.`;
@@ -755,10 +751,10 @@
           const soleId = simConfig.confirmationOrder[0];
           const soleName = soleId === 'u1' ? 'User 1 (Alice)' : 'User 2 (Bob)';
           const waitingName = soleId === 'u1' ? 'User 2 (Bob)' : 'User 1 (Alice)';
-          promptText.innerHTML = `⏳ <strong>${soleName}</strong> confirmed 1st! Waiting for <strong>${waitingName}</strong> to confirm choice...`;
+          promptText.innerHTML = `<span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono text-[10px] mr-1">WAITING</span> <strong>${soleName}</strong> confirmed 1st! Waiting for <strong>${waitingName}</strong> to confirm choice...`;
           promptText.className = "text-cyan-400 font-medium";
         } else {
-          promptText.innerText = "👉 Both users must select and confirm their books above to begin!";
+          promptText.innerText = "Both users must select and confirm their books above to begin!";
           promptText.className = "text-amber-400 font-medium animate-pulse";
         }
       }
@@ -885,8 +881,8 @@
       const u1Offset = aliceFirst ? 0 : 60;
       const u2Offset = aliceFirst ? 60 : 0;
 
-      appendAuditLog(`[Queue Priority] 🥇 ${firstUserName} confirmed at ${firstTime} -> Dispatches FIRST to Mutex lock.`, "text-emerald-400 font-bold");
-      appendAuditLog(`[Queue Priority] 🥈 ${secondUserName} confirmed at ${secondTime} -> Queued behind first thread.`, "text-slate-400");
+      appendAuditLog(`[Queue Priority] 1st ${firstUserName} confirmed at ${firstTime} -> Dispatches FIRST to Mutex lock.`, "text-emerald-400 font-bold");
+      appendAuditLog(`[Queue Priority] 2nd ${secondUserName} confirmed at ${secondTime} -> Queued behind first thread.`, "text-slate-400");
 
       if (!simConfig.isMutexActive) {
         // Unsafe Concurrent Thread Execution
@@ -961,13 +957,13 @@
       if (isSameBook && book1.totalCopies === 1) {
         if (!simConfig.isMutexActive) {
           // Unsafe race condition: Both got the book!
-          iconEl.innerText = "💥";
+          iconEl.innerText = "";
           board.className = "rounded-2xl p-5 border border-rose-600/70 bg-rose-950/40 shadow-2xl transition-all duration-300 space-y-4 race-alert";
           badgeEl.className = "px-3 py-1 rounded-full text-xs font-bold font-mono bg-rose-500/20 text-rose-300 border border-rose-500/40";
           badgeEl.innerText = "CRITICAL: RACE CONDITION DETECTED";
 
           highlightEl.className = "p-4 rounded-xl border border-rose-600/60 bg-rose-900/30 flex flex-col md:flex-row md:items-center justify-between gap-4";
-          recipientEl.innerHTML = `<span class="text-rose-400 font-extrabold text-xl">⚠️ BOTH User 1 (Alice) &amp; User 2 (Bob)</span>`;
+          recipientEl.innerHTML = `<span class="text-rose-400 font-extrabold text-xl">[WARNING] BOTH User 1 (Alice) &amp; User 2 (Bob)</span>`;
           bookEl.innerText = `Book: "${book1.title}" (Original Inventory: 1 Physical Copy)`;
 
           reasonSummaryEl.innerHTML = `
@@ -983,7 +979,7 @@
           u1Box.className = "rounded-xl p-4 border border-rose-500/50 bg-rose-950/40 text-rose-200 space-y-2";
           u1Badge.className = "px-2.5 py-0.5 rounded text-[11px] font-bold font-mono bg-rose-900/80 text-rose-200 border border-rose-700";
           u1Badge.innerText = "DUPLICATE ISSUED (UNSAFE)";
-          u1Status.innerHTML = `<span class="text-rose-400">⚠️ Book Issued (Over-Allocation)</span>`;
+          u1Status.innerHTML = `<span class="text-rose-400">[WARNING] Book Issued (Over-Allocation)</span>`;
           u1Why.innerHTML = `User 1 inspected the catalog and found <code class="text-amber-300">1 copy available</code>. Because no Mutex lock was held, User 2 accessed the catalog simultaneously during User 1's scan delay. Both succeeded unsafely.`;
 
           whyU1Badge.className = "font-mono text-[10px] px-2 py-0.5 rounded font-bold bg-rose-900/80 text-rose-200";
@@ -995,7 +991,7 @@
           u2Box.className = "rounded-xl p-4 border border-rose-500/50 bg-rose-950/40 text-rose-200 space-y-2";
           u2Badge.className = "px-2.5 py-0.5 rounded text-[11px] font-bold font-mono bg-rose-900/80 text-rose-200 border border-rose-700";
           u2Badge.innerText = "DUPLICATE ISSUED (UNSAFE)";
-          u2Status.innerHTML = `<span class="text-rose-400">⚠️ Book Issued (Over-Allocation)</span>`;
+          u2Status.innerHTML = `<span class="text-rose-400">[WARNING] Book Issued (Over-Allocation)</span>`;
           u2Why.innerHTML = `User 2 checked the catalog while User 1 was still in the middle of checkout. User 2 read stale data (<code class="text-amber-300">1 copy available</code>) because no lock blocked User 2. Both users took the same physical book!`;
 
           whyU2Badge.className = "font-mono text-[10px] px-2 py-0.5 rounded font-bold bg-rose-900/80 text-rose-200";
@@ -1014,24 +1010,24 @@
           const loserTime = simConfig.confirmationTimes[loserId] || 'Later';
           const confirmedFirst = (simConfig.confirmationOrder[0] === winnerId);
 
-          iconEl.innerText = "🛡️";
+          iconEl.innerText = "";
           board.className = "rounded-2xl p-5 border border-emerald-500/50 bg-emerald-950/30 shadow-2xl transition-all duration-300 space-y-4 safe-glow";
           badgeEl.className = "px-3 py-1 rounded-full text-xs font-bold font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/40";
           badgeEl.innerText = "MUTUAL EXCLUSION ENFORCED (SAFE)";
 
           highlightEl.className = "p-4 rounded-xl border border-emerald-500/50 bg-emerald-900/20 flex flex-col md:flex-row md:items-center justify-between gap-4";
-          recipientEl.innerHTML = `<span class="text-emerald-400 font-extrabold text-xl">🎉 Book Issued To: ${winnerName}</span>`;
+          recipientEl.innerHTML = `<span class="text-emerald-400 font-extrabold text-xl"> Book Issued To: ${winnerName}</span>`;
           bookEl.innerText = `Book: "${book1.title}" (Single Physical Copy Successfully Allocated)`;
 
           reasonSummaryEl.innerHTML = `
             <div class="space-y-3">
               <div class="text-sm font-bold text-white flex items-center gap-2">
-                <span class="text-emerald-400">📌 Detailed Decision Breakdown: Why was the book issued to ${winnerName}?</span>
+                <span class="text-emerald-400"> Detailed Decision Breakdown: Why was the book issued to ${winnerName}?</span>
               </div>
               <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
                 <div class="p-3 rounded-xl bg-slate-900/90 border border-emerald-500/30 space-y-1">
                   <div class="font-bold text-amber-300 flex items-center gap-1.5">
-                    <span>⏱️</span> 1. Confirmed First (FIFO)
+                    <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono text-[10px]">STEP 1</span> Confirmed First (FIFO)
                   </div>
                   <p class="text-slate-300 leading-relaxed">
                     <strong>${winnerName}</strong> confirmed choice <strong>1st</strong> at <code class="text-amber-300 font-mono">${winnerTime}</code>.<br>
@@ -1040,7 +1036,7 @@
                 </div>
                 <div class="p-3 rounded-xl bg-slate-900/90 border border-emerald-500/30 space-y-1">
                   <div class="font-bold text-cyan-300 flex items-center gap-1.5">
-                    <span>🔒</span> 2. Mutex Lock Priority
+                    <span class="px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono text-[10px]">STEP 2</span> Mutex Lock Priority
                   </div>
                   <p class="text-slate-300 leading-relaxed">
                     Because ${winnerName} confirmed first, their thread was scheduled first to invoke <code class="text-emerald-300 font-mono">library_lock.acquire()</code>. ${loserName}'s thread was queued behind it.
@@ -1048,7 +1044,7 @@
                 </div>
                 <div class="p-3 rounded-xl bg-slate-900/90 border border-emerald-500/30 space-y-1">
                   <div class="font-bold text-emerald-300 flex items-center gap-1.5">
-                    <span>📚</span> 3. Atomic Decrement &amp; Guard
+                    <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[10px]">STEP 3</span> Atomic Decrement &amp; Guard
                   </div>
                   <p class="text-slate-300 leading-relaxed">
                     ${winnerName} read 1 copy in stock, verified barcode, and decremented it to 0. When ${loserName} entered the critical section after lock release, 0 copies remained, so ${loserName} was safely rejected!
@@ -1069,8 +1065,8 @@
 
           winnerBox.className = "rounded-xl p-4 border border-emerald-500/50 bg-emerald-950/40 text-emerald-200 space-y-2";
           winnerBadge.className = "px-2.5 py-0.5 rounded text-[11px] font-bold font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/40";
-          winnerBadge.innerText = "BOOK ISSUED ✓ (1ST TO CONFIRM)";
-          winnerStatus.innerHTML = `<span class="text-emerald-400 font-bold">🎉 Book Confirmed to ${winnerName}</span>`;
+          winnerBadge.innerText = "BOOK ISSUED [OK] (1ST TO CONFIRM)";
+          winnerStatus.innerHTML = `<span class="text-emerald-400 font-bold"> Book Confirmed to ${winnerName}</span>`;
           winnerWhy.innerHTML = `<strong>Acquired Mutex First:</strong> ${winnerName} confirmed first at <code class="text-amber-300">${winnerTime}</code>. Their thread acquired <code class="text-cyan-300">library_lock</code>, saw <code class="text-cyan-300">available_copies = 1</code>, decremented it to 0, and took the physical copy before releasing the lock.`;
 
           winnerWhyBadge.className = "font-mono text-[10px] px-2 py-0.5 rounded font-bold bg-emerald-500/20 text-emerald-300";
@@ -1090,7 +1086,7 @@
           loserBox.className = "rounded-xl p-4 border border-rose-500/50 bg-rose-950/40 text-rose-200 space-y-2";
           loserBadge.className = "px-2.5 py-0.5 rounded text-[11px] font-bold font-mono bg-rose-500/20 text-rose-300 border border-rose-500/40";
           loserBadge.innerText = "REJECTED (CONFIRMED 2ND - 0 COPIES)";
-          loserStatus.innerHTML = `<span class="text-rose-400 font-bold">❌ Request Rejected</span>`;
+          loserStatus.innerHTML = `<span class="text-rose-400 font-bold">[REJECTED] Request Rejected</span>`;
           loserWhy.innerHTML = `<strong>Blocked by Mutex:</strong> ${loserName} confirmed 2nd at <code class="text-slate-300">${loserTime}</code> and had to wait while ${winnerName} held the lock. When the lock was handed over, ${loserName} entered the critical section and checked availability, seeing <code class="text-rose-300">available_copies = 0</code>. ${loserName} was safely turned away to prevent duplicate issue.`;
 
           loserWhyBadge.className = "font-mono text-[10px] px-2 py-0.5 rounded font-bold bg-rose-500/20 text-rose-300";
@@ -1100,13 +1096,13 @@
         }
       } else {
         // Different books or multiple copies
-        iconEl.innerText = "✅";
+        iconEl.innerText = "[SUCCESS]";
         board.className = "rounded-2xl p-5 border border-cyan-500/50 bg-cyan-950/30 shadow-2xl transition-all duration-300 space-y-4";
         badgeEl.className = "px-3 py-1 rounded-full text-xs font-bold font-mono bg-cyan-500/20 text-cyan-300 border border-cyan-500/40";
         badgeEl.innerText = "CONCURRENT CHECKOUT SUCCESS";
 
         highlightEl.className = "p-4 rounded-xl border border-cyan-500/50 bg-cyan-900/20 flex flex-col md:flex-row md:items-center justify-between gap-4";
-        recipientEl.innerHTML = `<span class="text-cyan-400">✅ Books Issued to BOTH Users</span>`;
+        recipientEl.innerHTML = `<span class="text-cyan-400">[SUCCESS] Books Issued to BOTH Users</span>`;
         bookEl.innerText = `User 1 got "${book1.title}" • User 2 got "${book2.title}"`;
 
         reasonSummaryEl.innerHTML = `<strong>Why did both succeed?</strong><br>User 1 and User 2 requested either different books or books with multiple available copies. Because there was no resource exhaustion or conflicting critical section write, both transactions executed safely!`;
@@ -1114,8 +1110,8 @@
         // User 1
         u1Box.className = "rounded-xl p-4 border border-emerald-500/50 bg-emerald-950/40 text-emerald-200 space-y-2";
         u1Badge.className = "px-2.5 py-0.5 rounded text-[11px] font-bold font-mono bg-emerald-500/20 text-emerald-300";
-        u1Badge.innerText = "BOOK ISSUED ✓";
-        u1Status.innerHTML = `<span class="text-emerald-400">🎉 Book Confirmed: ${book1.title}</span>`;
+        u1Badge.innerText = "BOOK ISSUED [OK]";
+        u1Status.innerHTML = `<span class="text-emerald-400"> Book Confirmed: ${book1.title}</span>`;
         u1Why.innerHTML = `User 1 checked availability for "${book1.title}" and found copies in stock. Checkout was approved.`;
 
         whyU1Badge.className = "font-mono text-[10px] px-2 py-0.5 rounded font-bold bg-emerald-500/20 text-emerald-300";
@@ -1126,8 +1122,8 @@
         // User 2
         u2Box.className = "rounded-xl p-4 border border-emerald-500/50 bg-emerald-950/40 text-emerald-200 space-y-2";
         u2Badge.className = "px-2.5 py-0.5 rounded text-[11px] font-bold font-mono bg-emerald-500/20 text-emerald-300";
-        u2Badge.innerText = "BOOK ISSUED ✓";
-        u2Status.innerHTML = `<span class="text-emerald-400">🎉 Book Confirmed: ${book2.title}</span>`;
+        u2Badge.innerText = "BOOK ISSUED [OK]";
+        u2Status.innerHTML = `<span class="text-emerald-400"> Book Confirmed: ${book2.title}</span>`;
         u2Why.innerHTML = `User 2 checked availability for "${book2.title}" and found copies in stock. Checkout was approved.`;
 
         whyU2Badge.className = "font-mono text-[10px] px-2 py-0.5 rounded font-bold bg-emerald-500/20 text-emerald-300";
@@ -1209,7 +1205,7 @@
       lockEl.className = "text-[11px] text-emerald-400 font-bold";
       statusPill.innerText = "IN CRITICAL SECTION";
       statusPill.className = "text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30";
-      appendAuditLog(`[${userName}] 🔒 ACQUIRED MUTEX. Entered critical section.`, "text-amber-400 font-bold");
+      appendAuditLog(`[${userName}] [LOCKED] ACQUIRED MUTEX. Entered critical section.`, "text-amber-400 font-bold");
 
       progEl.style.width = "40%";
 
@@ -1249,7 +1245,7 @@
         releaseLock(userId);
         lockEl.innerText = "Released";
         lockEl.className = "text-[11px] text-slate-500";
-        appendAuditLog(`[${userName}] 🔓 RELEASED MUTEX via library_lock.release().`, "text-slate-400");
+        appendAuditLog(`[${userName}] [UNLOCKED] RELEASED MUTEX via library_lock.release().`, "text-slate-400");
       }
     }
 
@@ -1275,7 +1271,7 @@
 
       ['u1', 'u2'].forEach(u => {
         document.getElementById(`${u}-search-input`).value = '';
-        document.getElementById(`${u}-book-cover`).innerText = "📚";
+        document.getElementById(`${u}-book-cover`).innerHTML = '<svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>';
         document.getElementById(`${u}-book-title`).innerText = "Please select a book from above";
         document.getElementById(`${u}-book-meta`).innerText = "Author: - • Available: -";
         document.getElementById(`${u}-selection-badge`).innerText = "No Book Selected";
